@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta name="theme-color" content="#140c06" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Админ-панель — Кальянная</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container wide">
+    <div class="hdr">
+      <div class="logo" id="lounge-name">Кальянная</div>
+      <div class="row" style="gap:8px">
+        <a href="/staff" class="badge">К сотрудникам</a>
+        <span id="user-chip" class="user-chip hidden"></span>
+        <button id="logout-btn" class="btn ghost small hidden" type="button">Выйти</button>
+      </div>
+    </div>
+
+    <!-- Логин -->
+    <div id="login-view" class="card">
+      <h1>Вход в админ-панель</h1>
+      <p class="muted" style="margin-top:0">Введите пароль администратора (по умолчанию <b>010203</b> — смените его в настройках).</p>
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label>Имя администратора <span class="muted">(не обязательно)</span></label>
+          <input class="input" id="admin-name" type="text" placeholder="Оставьте пустым, если админ один" />
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input class="input" id="admin-pwd" type="password" required />
+        </div>
+        <button class="btn full" type="submit">Войти</button>
+      </form>
+    </div>
+
+    <!-- Основной интерфейс -->
+    <div id="app-view" class="hidden">
+      <div class="tabs">
+        <div class="tab active" data-tab="dash">Сводка</div>
+        <div class="tab" data-tab="floor">Схема зала</div>
+        <div class="tab" data-tab="guests">Гости</div>
+        <div class="tab" data-tab="staff">Сотрудники</div>
+        <div class="tab" data-tab="qr">QR-коды</div>
+        <div class="tab" data-tab="data">Данные</div>
+        <div class="tab" data-tab="security">⚠️ Ошибки</div>
+        <div class="tab" data-tab="settings">Настройки</div>
+      </div>
+
+      <div id="tab-dash" class="tab-content"></div>
+      <div id="tab-floor" class="tab-content hidden"></div>
+      <div id="tab-guests" class="tab-content hidden"></div>
+      <div id="tab-staff" class="tab-content hidden"></div>
+      <div id="tab-qr" class="tab-content hidden"></div>
+      <div id="tab-data" class="tab-content hidden"></div>
+      <div id="tab-security" class="tab-content hidden"></div>
+      <div id="tab-settings" class="tab-content hidden"></div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

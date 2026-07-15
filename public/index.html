@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#140c06" />
+  <title>Aroma Friends</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="hdr">
+      <div class="logo" id="lounge-name">Aroma Friends</div>
+      <button id="about-btn" class="btn ghost small" type="button">О сервисе</button>
+    </div>
+
+    <div class="card" id="welcome-card">
+      <h1 id="welcome-title">Добро пожаловать</h1>
+      <p class="muted" id="welcome-subtitle" style="margin-top:0">
+        Введите номер телефона, чтобы посмотреть свою историю
+      </p>
+
+      <form id="phone-form" autocomplete="off">
+        <div class="field">
+          <label for="phone">Номер телефона</label>
+          <input class="input" id="phone" name="phone" type="tel" inputmode="tel"
+                 value="+7 " placeholder="+7 999 123-45-67" required autocomplete="tel" />
+        </div>
+        <button class="btn full big" type="submit" id="phone-btn">Продолжить</button>
+      </form>
+
+      <form id="name-form" class="hidden" autocomplete="off">
+        <p class="muted" id="name-hint">Введите ваше имя. Оно вместе с номером — ваш вход в личный кабинет.</p>
+        <div class="field">
+          <label for="name">Ваше имя</label>
+          <input class="input" id="name" name="name" type="text"
+                 placeholder="Как вас называть" required minlength="2" maxlength="40" />
+        </div>
+        <button class="btn full big" type="submit" id="name-btn">Продолжить</button>
+      </form>
+    </div>
+
+    <div id="profile" class="hidden"></div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/guest.js"></script>
+</body>
+</html>

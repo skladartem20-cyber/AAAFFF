@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#140c06" />
+  <title>Панель мастера</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container wide">
+    <div class="hdr">
+      <div class="logo" id="lounge-name">Aroma Friends</div>
+      <div class="row" style="gap:6px; flex-wrap:wrap">
+        <div id="clock-wrap" class="clock-wrap hidden">
+          <span class="clock" id="clock">--:--:--</span>
+        </div>
+        <button id="help-btn" class="btn ghost small hidden" type="button">?</button>
+        <span id="user-chip" class="user-chip hidden"></span>
+        <button id="logout-btn" class="btn ghost small hidden" type="button">Выйти</button>
+      </div>
+    </div>
+
+    <div id="login-view" class="card">
+      <h1>Вход в смену</h1>
+      <p class="muted" style="margin-top:0">Выберите своё имя и введите пароль.</p>
+      <div id="masters-list" class="grid cols-2"></div>
+    </div>
+
+    <div class="modal-back" id="pwd-modal">
+      <div class="modal">
+        <h2 id="pwd-title">Введите пароль</h2>
+        <input class="input" id="pwd-input" type="password" placeholder="Пароль" />
+        <div class="row" style="margin-top:14px; justify-content:flex-end">
+          <button class="btn ghost" id="pwd-cancel" type="button">Отмена</button>
+          <button class="btn" id="pwd-ok" type="button">Войти</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="work-view" class="hidden">
+      <div class="tabs">
+        <div class="tab active" data-stab="floor">🗺 Зал</div>
+        <div class="tab" data-stab="history">📖 История</div>
+        <div class="tab" data-stab="guests">👥 Гости</div>
+      </div>
+
+      <div id="stab-floor" class="tab-content">
+        <div class="row between" style="margin-bottom:10px; flex-wrap:wrap; gap:8px">
+          <div class="badge accent" id="my-shift-chip"></div>
+          <div class="row" style="gap:8px">
+            <span class="legend"><i class="dot red"></i>Ждёт</span>
+            <span class="legend"><i class="dot green"></i>Курит</span>
+            <span class="legend"><i class="dot amber"></i>Игровой</span>
+          </div>
+        </div>
+        <div class="floor-wrap"><div class="floor" id="floor"></div></div>
+      </div>
+
+      <div id="stab-history" class="tab-content hidden">
+        <div class="card" style="padding:12px">
+          <div class="row between" style="flex-wrap:wrap; gap:8px">
+            <input class="input" id="hist-date" type="date" style="max-width:180px" />
+            <div id="hist-summary" class="badge accent"></div>
+          </div>
+        </div>
+        <div id="hist-list" style="margin-top:12px"></div>
+      </div>
+
+      <div id="stab-guests" class="tab-content hidden">
+        <div class="card" style="padding:12px">
+          <input class="input" id="guest-search" type="text" placeholder="Поиск по имени или телефону…" />
+        </div>
+        <div id="guests-list" class="grid cols-2" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div id="guest-view" class="hidden"></div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/staff.js"></script>
+</body>
+</html>
